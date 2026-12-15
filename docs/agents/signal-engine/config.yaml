@@ -1,0 +1,25 @@
+# Signal Engine: regional config. One engine, regions switched on in order.
+engine:
+  window_days: 90
+  tiers: {hot: 17, warm: 13, cold: 9}          # composite thresholds, Fit+Timing+Access+Intent (max 20)
+  default_access: 2                            # until CRM confirms
+  default_intent: 2                            # until intent data or Gong confirms
+  sla_hours: {hot: 24, inbound_minutes: 5, reply_minutes: 15}
+  stop_rule: {touches: 50, min_meeting_rate: 0.02}
+
+regions:
+  us:
+    enabled: true
+    regulator_clock: "GENIUS Act effective 2027-01-18 (OCC final rule 2026-10-21; FDIC final rule 2026-12-10)"
+    sources: [occ_corporate_decisions, fdic_press, company_newsrooms, sec_fund_filings, chain_announcements]
+    segments: [bank_issuers, issuance_platforms, distributors, reserve_holders]
+  latam:          # Phase 2: Mexico, Brazil
+    enabled: false
+    regulator_clock: "BCB VASP authorization (Brazil)"
+    parked_accounts: [Bitso, Nubank, Itau, Banco do Brasil]
+  uk_eu:          # Phase 3
+    enabled: false
+    regulator_clock: "FCA authorization filings due 2027-02-28; MiCA in force"
+  apac:           # Phase 4
+    enabled: false
+    regulator_clock: "HKMA stablecoin licences"

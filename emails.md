@@ -1,100 +1,123 @@
-# Five first-touch emails
+# Day 1 emails: US Tier 1
 
-Each email opens on that account's own signal, stays under 100 words and makes one ask. All copy was edited with [humanizer](https://github.com/blader/humanizer) to remove AI writing patterns. Merge fields are in `{{double braces}}`. The account rows in `data/accounts.csv` point to each email by number.
+There is one first-touch email per account, listed in priority-board order (`docs/signals/README.md`). Each email opens on the account's own dated signal, stays under 100 words and makes one ask. An AE sends them, since there is no SDR team, so they are written in an AE's voice. All copy went through humanizer. Merge fields are `{{first_name}}` and `{{sender_name}}`.
+
+The full multi-touch sequence for stablecoin reserve change is in `docs/sequences/`. Each of the other emails is the Day 1 touch of its trigger's sequence.
+
+Before any send, check the CRM. If the account is already a customer or has an open opportunity, don't send. Route it to the owner instead.
 
 ---
 
-## 1. SoFi Technologies: BSA/AML Officer
+## 1. Invesco: Head of AML / fund compliance
 
-Signal: SoFiUSD is expanding to Solana and opening to about 15M members ([source](https://www.theblock.co/post/400098/sofi-to-launch-its-stablecoin-on-solana-citing-speed-and-cost)).
+Signal: IROXX stablecoin reserve fund launched, Nov 17, 2026 ([Blockonomi](https://blockonomi.com/stablecoin-issuers-get-new-treasury-fund-from-invesco-under-genius-act-rules/)). This is Day 1 of the full sequence in `docs/sequences/stablecoin-reserve-change.md`.
 
-**Subject:** SoFiUSD on Solana
+**Subject:** IROXX and your issuer investors
+**Subject (A/B):** Who's behind the wallets in IROXX
 
 {{first_name}},
 
-Once SoFiUSD reaches Solana and your members, more of its activity will happen between wallets SoFi Bank never onboarded. Issuance and redemption still run through the bank's controls. Secondary-market transfers don't.
+IROXX went live on November 17, and its investors will be stablecoin issuers moving reserves in before the GENIUS Act takes effect on January 18.
 
-Chainalysis screens and monitors those transfers for issuers and their banks, along with issuance and redemption.
+Each of those issuers has an onchain history: the wallets it mints from, and where its coin ends up. Knowing your investor now includes that.
 
-Is secondary-market monitoring already scoped for the member launch?
+How is your team reviewing issuer wallets today?
+
+If it's useful, I can run one sample issuer through Chainalysis and send you what we see.
 
 {{sender_name}}
 
 ---
 
-## 2. U.S. Bancorp: Head of Digital Assets
+## 2. SoFi Technologies: BSA/AML Officer, SoFi Bank N.A.
 
-Signal: live USBDC pilot transaction on Stellar, Sep 9, 2026 ([source](https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bank-Launches-USBDC-Stablecoin/default.aspx)).
+Signal: SoFiUSD went live on Polygon, Nov 12, 2026 ([The Block](https://theblock.co/news/ecosystems/2026-11-12-sofiusd-goes-live-on-polygon-as-bank-issued-stablecoin-expands-reach-438542)).
 
-**Subject:** USBDC after the pilot
+**Subject:** SoFiUSD on Polygon
+
+{{first_name}},
+
+SoFiUSD went live on Polygon on November 12. It now moves on three chains, and most of that movement happens between wallets the bank never onboarded.
+
+How is your team covering Polygon transfers? Are they under the same monitoring you set up for Ethereum and Solana?
+
+Chainalysis monitors stablecoin transfers across chains for issuers. I can show you what SoFiUSD activity on Polygon looks like from our data.
+
+Could we find 20 minutes before the GENIUS Act takes effect on January 18?
+
+{{sender_name}}
+
+---
+
+## 3. Agora: Chief Compliance Officer
+
+Signal: OCC preliminary conditional approval for Agora National Trust Bank, Sep 18, 2026 ([American Banker](https://www.americanbanker.com/news/occ-approves-trust-charters-for-bastion-agora-and-catena)).
+
+**Subject:** AUSD moving onshore
 
 Hi {{first_name}},
 
-Congrats on the USBDC transaction on Stellar.
+Agora's OCC decision letter says AUSD issuance will move from Agora Bermuda to the new national trust bank. After that move, AUSD falls under the OCC's GENIUS rule, which takes effect January 18.
 
-In the pilot, transfers stayed between U.S. Bank entities. Once clients hold USBDC, your team will need to know who is on the other side of each transfer.
+Your examiners will ask how the bank monitors AUSD after it leaves the mint. Chainalysis does that monitoring for stablecoin issuers today.
 
-Chainalysis screens those counterparties in real time, using the same data more than 50 regulators and FIUs rely on.
-
-Worth 20 minutes before USBDC opens to clients?
+Would it help to see how other issuers have set it up before your bank opens?
 
 {{sender_name}}
 
 ---
 
-## 3. Western Union: Head of Financial Crimes Compliance
+## 4. Bastion: Chief Compliance Officer
 
-Signal: USDPT live on Solana and now reaching customers in Mexico through Bitso ([source](https://www.americanbanker.com/news/western-union-launches-its-own-stablecoin)).
+Signal: OCC conditional approval to convert to a national trust bank, Sep 18, 2026 ([American Banker](https://www.americanbanker.com/news/occ-approves-trust-charters-for-bastion-agora-and-catena)).
 
-**Subject:** USDPT and the Mexico corridor
+**Subject:** One more token per client
 
 {{first_name}},
 
-With USDPT reaching customers in Mexico through Bitso, one of the busiest remittance corridors now runs partly on-chain.
+Bastion issues stablecoins for companies like Sony Bank, so every new client brings a new token with its own holders. Once your conversion to a national trust bank is final, the OCC examines how you monitor all of them.
 
-Our 2026 adoption research found cross-border stablecoin flows up 77.5% to $220.3B, and Mexico's monthly flows at four times their early-2024 pace.
+Chainalysis monitors transfers for issuers across each token they mint.
 
-Chainalysis screens counterparties on every transfer, and Alterya flags authorized push-payment scams.
-
-Could I send you a one-page read on U.S.-Mexico corridor risk?
+Are you building that coverage in-house, or planning to buy it?
 
 {{sender_name}}
 
 ---
 
-## 4. Bitso: Chief Compliance Officer
+## 5. Western Union: Head of Financial Crimes Compliance
 
-Signal: more than 60% of Bitso Business's new institutional clients in 2026 were banks, and MXNB now runs on six chains ([source](https://cointelegraph.com/press-releases/bitso-unveils-the-hybrid-finance-era-as-stablecoins-reshape-global-payments)). A Spanish version is available on request.
+Signal: Bitso listed USDPT for peso trading in Mexico, Oct 13, 2026 ([Crypto Briefing](https://cryptobriefing.com/bitso-lists-western-union-usdpt-stablecoin-mexico/)).
 
-**Subject:** MXNB and your bank clients
+**Subject:** USDPT in Mexico
 
 {{first_name}},
 
-Bitso Business said more than 60% of its new institutional clients this year were banks. Banks taking on MXNB will ask you what their examiners ask them:
+Bitso began selling USDPT for pesos on October 13, and your agents with Bitso Business accounts can convert it there. Part of the Mexico corridor now runs through an exchange, where a holder can send USDPT to any wallet.
 
-- Who holds MXNB across six chains?
-- Can you show sanctions and illicit exposure at redemption?
+I have two questions:
 
-Chainalysis answers both for issuers and their banking partners, with monitoring built for regulators to review.
+- Who reviews USDPT that leaves Bitso for unhosted wallets?
+- How are scam payments caught before they're cashed out?
 
-Open to a call about what your bank clients are asking for?
+Chainalysis covers the first with KYT and the second with Alterya. Is a short call worth it?
 
 {{sender_name}}
 
 ---
 
-## 5. Nubank: Chief Compliance Officer (US entity)
+## 6. Fiserv: Head of Embedded Finance and Digital Assets
 
-Signal: OCC conditional approval for Nubank N.A., including digital asset custody, Jan 29, 2026 ([source](https://international.nubank.com.br/company/nu-secures-approval-to-establish-us-national-bank/)).
+Signal: digital asset platform live with financial institution clients, Oct 1, 2026 ([Fiserv release](https://finviz.com/news/397721/fiserv-digital-asset-platform-goes-live-with-financial-institution-clients-advancing-stablecoin-powered-banking-and-payments)). Call first, then send this as the follow-up.
 
-**Subject:** Nubank N.A. and two rulebooks
+**Subject:** Roughrider Coin and the next issuers
 
-{{first_name}},
+Hi {{first_name}},
 
-Nubank N.A.'s approval includes digital asset custody, and Brazil's Central Bank now authorizes VASPs and treats stablecoin payments as FX. Your customers will sit under two supervisors with different monitoring expectations.
+Congrats on taking the digital asset platform live with Bank of North Dakota. Roughrider Coin gives about 90 banks and credit unions there a way to settle on Solana.
 
-Chainalysis gives your team one view of on-chain risk to use for both.
+Every bank that joins will need transfer screening its examiners accept. Fiserv could provide that inside the platform, so each bank wouldn't have to buy it separately.
 
-Could we map what each regulator will expect before the U.S. bank opens?
+Chainalysis already screens stablecoin activity for banks. Are you open to a call about building it into the platform before more issuers launch?
 
 {{sender_name}}

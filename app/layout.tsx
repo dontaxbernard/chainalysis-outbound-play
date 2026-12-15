@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chainalysis outbound play: stablecoin compliance, Americas",
+  title: "Chainalysis outbound play: stablecoin compliance, US Tier 1",
   description: "Signal-based account list with source, confidence and recommended action.",
 };
 

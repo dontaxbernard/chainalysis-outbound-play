@@ -1,87 +1,126 @@
-# Chainalysis outbound play: stablecoin compliance, Americas
+# Chainalysis outbound play: stablecoin compliance, US Tier 1
 
-The job of this build is to give sellers clear, evidence-based insights and a recommended action for every account. Each row answers five questions: **which account, why now, who to contact, what to say and what happens if no one acts.**
+The goal: give sellers clear, evidence-based insights and a recommended action for every account.
 
-It's built for a demand gen team with no SDR layer. Marketing and the signal layer find the account, and the play hands the rep a brief instead of a lead.
+This repo is a working build, not a list. It runs the GTM Engineer Playbook chain: **ICP → Signal Scanner → Qualification Scorer → Outreach Sequences**. A signal engine on top scales that chain region by region. The US is Phase 1.
 
-## What's here
+## The answer first
 
-| Path | What it is |
-| --- | --- |
-| `data/accounts.csv` | 26 Americas accounts: signal, source, confidence, tier, causal logic, persona, recommended action, SLA and next step |
-| `emails.md` | Five first-touch emails for the top net-new accounts, edited with [humanizer](https://github.com/blader/humanizer) |
-| `app/` | One-page table that reads `data/accounts.csv`. Click an account for its brief. |
-| `loom-link.md` | 5-minute walkthrough (to be added) |
+Six US accounts. Each one has a different type of signal, and all six face the same deadline: **the GENIUS Act takes effect Jan 18, 2027.** The OCC issued its final rule Oct 21, 2026, and the FDIC issued its final rule Dec 10, 2026.
 
-Run it locally with `npm install` then `npm run dev`. Deploy with `npx vercel --prod`. There are no environment variables, database or auth.
+| # | Account | Signal type | Signal | Date | Score | Tier |
+|---|---|---|---|---|---|---|
+| 1 | Invesco | Stablecoin reserve change | Launched IROXX, a GENIUS-compliant reserve fund for issuers | Nov 17, 2026 | 12 | COLD |
+| 2 | SoFi | New chain launch | SoFiUSD live on Polygon | Nov 12, 2026 | 12 | COLD |
+| 3 | Agora | Federal charter | OCC approval; AUSD issuance moving onshore | Sep 18, 2026 | 12 | COLD |
+| 4 | Bastion | Charter conversion, white-label issuer | OCC approval to become a national trust bank | Sep 18, 2026 | 12 | COLD |
+| 5 | Western Union | New corridor go-live | USDPT listed on Bitso for pesos | Oct 13, 2026 | 11 | COLD |
+| 6 | Fiserv | Platform go-live | Digital asset platform live with FI clients | Oct 1, 2026 | 11 | COLD |
 
-## The play
+**What the scoring shows.** Every account fits, and every account's timing is right. Each one still scores COLD, because Access and Intent stay at the default of 2 until there is evidence. Signals can show which accounts to work. They can't show whether anyone at the account is engaging or reachable. That comes from CRM relationships, website and event intent, and Gong, which is Demand Gen's side of the house. One point of Access or Intent moves any of these accounts to WARM.
 
-1. **Signal.** An account does something that creates a new monitoring obligation: launches or pilots a stablecoin, gets a charter that allows custody or issuance, takes on issuer reserves, or comes under a new licensing regime.
-2. **Tier.** Tier 1 needs a recent, sourced signal tied to issuance, custody or reserves. Existing customers are pulled out and routed to their account owner.
-3. **Action.** Tier and segment set the channel: email to the persona, a call from the financial institutions specialist for enterprise banks, LinkedIn where a vendor may already be in place, or wait.
-4. **SLA.** Email and call actions are due within 24 hours, LinkedIn within 48.
+**Top 3 this week:** Invesco (freshest signal), SoFi (best fit), and Agora (its signal leaves the 90-day window on Dec 17).
 
-## What the rep does in the next 15 minutes
+## The chain, and where each piece lives
 
-1. Opens the table, filters to Tier 1, sorts by action.
-2. Checks the account in Salesforce. If it's an existing customer, the account owner takes it instead.
-3. Finds the named contact for the listed persona and sends the matching email from `emails.md` plus a LinkedIn connect.
-4. Logs the touch in Salesforce against the play.
+| Step | Playbook skill | Output |
+|---|---|---|
+| 1. Who we sell to | ICP Architect | `docs/icp.md`: 4 US segments, personas, 9 buying signals, disqualifiers. Unconfirmed items are marked *Open* |
+| 2. Who is moving now | Signal Scanner | `docs/signals/`: one report per account, plus the priority board |
+| 3. Who to work first | Qualification Scorer | `docs/pipeline/scored-leads.md`, and `data/accounts.csv` for the table and CRM |
+| 4. What to say | Outreach Sequence Builder | `docs/sequences/stablecoin-reserve-change.md` (full, 5 touches), plus `emails.md` (the Day 1 email for each account) |
+| 5. How it scales | Agent Architecture Planner | `docs/agents/signal-engine/`: architecture, plus a regional `config.yaml` |
 
-**If no one acts:** a Tier 1 account with no touch inside its SLA alerts the sales manager and gets reassigned. A reply or meeting request goes to the territory AE within 15 minutes.
+The skills are installed in `.claude/skills/gtm-playbook/`. In Claude Code, run them by saying "scan [account] for buying signals", "score my leads" or "build an outreach sequence for [trigger]".
 
-## Assumptions
+## Scoring
 
-- Chainalysis's stablecoin risk management buyers are issuers, financial institutions acting as reserve holders or custodians, exchanges and PSPs, as its [stablecoin page](https://www.chainalysis.com/stablecoin-risk-management/) describes. If the real ICP is narrower, the tiers need recalibrating.
-- The play starts in the Americas: the US first, then Brazil and Mexico, where Chainalysis's 2026 adoption research shows fast stablecoin growth.
-- The buyer is the BSA/AML officer, CCO or head of digital assets. Messaging leads with regulatory obligations, not efficiency.
-- Enterprise banks (JPMorgan, Citi, Fidelity) go to the financial institutions specialist by call, not into a sequence.
+The playbook's four axes are each scored 1 to 5, for a composite out of 20.
 
-## Evidence discipline
+| Axis | How it's scored here |
+|---|---|
+| Fit | Matches an ICP segment in `docs/icp.md`. Suggested by the engine, confirmed by a person |
+| Timing | Age of the strongest signal: 7 days or less = 5, 30 or less = 4, 90 or less = 3, older = 2 |
+| Access | Default 2. Raised by CRM relationships and warm paths |
+| Intent | Default 2. Raised by inbound, webinar or site visits, Gong mentions |
 
-| Confidence | Meaning |
-| --- | --- |
-| Verified | Stated in a regulator release, company release or primary filing |
-| Likely | Reported by reputable trade press, not yet confirmed at the source |
-| Assumption | My inference; check before outreach |
+Tiers: HOT is 17–20 (owner acts within 24h). WARM is 13–16 (start the sequence). COLD is 9–12 (Demand Gen air cover plus a weekly re-scan). PARK is below 9 (re-scan in 90 days).
 
-Every row carries its source URL and a one-line causal logic explaining why the signal predicts need.
+Evidence rules:
+- Every row links its own dated source.
+- Signals are 90 days old or newer.
+- Verified means a regulator or company release. Likely means trade press. Assumption is never used for outreach.
 
-## What's simulated
+`npm test` checks every one of these rules against `data/accounts.csv`.
 
-- **No Clay credits were spent.** I researched accounts and signals by hand from public sources to show what a Claygent research column would return. The CSV imports straight into Clay.
-- **Customer status is partly unknown.** Without CRM access, I only marked accounts as existing customers where Chainalysis or the press says so publicly (BNY, BVNK, Crypto.com). Every other account needs a CRM check before any send.
-- **Contacts are roles, not names.** Names and emails come from Clay enrichment after the CRM check.
+## Routing and SLA
 
-## Backtest
+**Outbound.** The clock starts when a scored row reaches the owner's queue (Clay → CRM → Outreach).
+- HOT: first touch within 24 hours. A miss alerts the AE's manager, and at 7 days the account is reassigned.
+- Replies go to the owner within 15 minutes.
 
-I checked the signal definitions against three accounts Chainalysis has named publicly as customers:
+**Inbound** (form fill, demo request, event lead):
+1. CRM owner check. If there's an owner, the owner gets it within 5 minutes.
+2. No owner: banks and trust banks go to the FI specialist; payments, fintech and crypto go to the territory AE.
+3. Any account already scored by the engine skips the queue, and its signal brief goes with it.
 
-| Account | Would the play have flagged it? |
-| --- | --- |
-| BNY | Yes: launched a digital assets unit before its 2022 Chainalysis partnership |
-| BVNK | Yes: stablecoin payments infrastructure is a Tier 1 segment |
-| Crypto.com | Yes: exchange with custody, plus a new trust bank charter |
+**Before any send:** if the account is a customer or has an open opportunity, it goes to the account owner as expansion. The outbound play doesn't touch it.
 
-This shows the segments fit. It doesn't prove the timing works. That needs Chainalysis's closed-won dates.
+When Outreach moves to Gong, the CRM fields stay the same: tier, score, signal, `why_now`, sequence and SLA. Only the step mapping changes.
 
-## What I'd test first
+## Regional first, then scale
 
-1. **Backtest against closed-won.** Score 5 to 10 closed-won accounts from Salesforce and adjust the tiers.
-2. **False positives.** Run the signals on 50 accounts and count how many a seller would reject.
-3. **Stop rule.** If a play produces under 2% meeting conversion after 50 touches, retire it and move the Clay credits to the next play.
-4. **Custodians vs. issuers.** My hypothesis is that reserve custodians convert faster than issuers because they carry risk from both issuers and regulators. Compare meeting rates.
-5. **Language.** Spanish and Portuguese emails for Mexico and Brazil against English.
-6. **On-chain signals.** With Chainalysis data, add new stablecoin contract deployments and mint and burn changes. Public tools can't do this reliably.
+One engine. Regions are switched on in `docs/agents/signal-engine/config.yaml`.
 
-## What would break at scale
+| Phase | Region | Regulatory clock | Status |
+|---|---|---|---|
+| 1 | United States | GENIUS effective Jan 18, 2027 | Live in this repo |
+| 2 | Mexico and Brazil | BCB VASP authorization | Off. Parked: Bitso, Nubank, Itaú, Banco do Brasil |
+| 3 | UK and EU | FCA authorization filings due Feb 28, 2027; MiCA | Off |
+| 4 | Hong Kong and APAC | HKMA stablecoin licences | Off |
 
-- **Press dates drift.** Trade press can lag the real event. Regulator and company releases are the source of truth.
-- **Popular signals get crowded.** Every vendor reads the same OCC releases, so speed and specificity matter more than the signal itself.
-- **Existing-customer collisions.** Emailing a current customer from an outbound play damages trust. The CRM check is a hard gate.
-- **Enterprise banks ignore sequences.** They stay with the specialist.
+A region moves on only after its stop rule passes. The stop rule: if fewer than 2% of touches turn into meetings after 50 touches, pause and re-weight.
+
+## Not in the play, and why
+
+| Account | Reason | What brings it back |
+|---|---|---|
+| U.S. Bancorp | USBDC pilot was Sep 9, 2026, more than 90 days ago | USBDC opens to clients |
+| State Street, JPMorgan, Morgan Stanley | Reserve funds launched May–Jun 2026, more than 90 days ago | A new stablecoin reserve change (same sequence as Invesco) |
+| Cari Network banks | Tokenized deposits on a permissioned chain; Chainalysis fit not confirmed | Production launch on public rails |
+| Circle, Paxos, Ripple, Anchorage, BitGo, Fidelity Digital Assets, Coinbase, BNY, Crypto.com | Probably already customers or partners | CRM check, then expansion through the owner |
+
+## Measurement
+
+- SLA hit rate on HOT rows, and median hours from signal to first touch.
+- Seller acceptance: share of recommended actions taken as written. Sellers flag "bad rec" with a reason.
+- Meetings within 30 days, by tier and by signal type.
+- Each month, "bad rec" reasons and outcomes feed back into Fit and the tier thresholds.
+
+## What's simulated, and what's still open
+
+- No Clay credits were used, so signals were collected by hand from public sources. The engine design runs them through Clay.
+- Customer status, Access and Intent are unknown until someone checks the CRM and marketing data.
+- Personas are roles, not named contacts.
+- Open in `docs/icp.md`: ACV, sales cycle, best current customer, and who actually signs.
+- Four of the five trigger sequences are still Day 1 only.
+
+## Copy
+
+All outbound copy is written in an AE's voice, since there is no SDR team. Every message went through [humanizer](https://github.com/blader/humanizer) rules before it went into the repo.
+
+## Run it
+
+```bash
+npm install
+npm test        # evidence rules on data/accounts.csv
+npm run dev     # http://localhost:3000
+```
+
+## Code standard
+
+[Ponytail](https://github.com/DietrichGebert/ponytail) is installed in `.claude/skills/ponytail/`, with its rules in `AGENTS.md`. It keeps every change to the smallest complete diff. `/ponytail-review` checks each change and `/ponytail-audit` checks the whole repo. The latest audit is in `docs/ponytail-audit.md`.
 
 ## Time and scope
 
-Built in about three hours. With more time: a live Clay table using the research prompt, a webhook receiver for inbound lead routing, and Salesforce tagging by play.
+The scope is kept to a take-home. There's no CRM sync, no live Clay tables and no non-US region. Those are v1, once the scoring holds up on real outcomes.
