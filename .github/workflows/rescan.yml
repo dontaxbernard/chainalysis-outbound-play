@@ -1,0 +1,25 @@
+# Weekly re-score: recompute signal ages, timing and tiers; park expired signals; commit if anything changed.
+name: weekly-rescan
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC (5:17am PT)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rescan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run rescan
+      - run: npm test
+      - name: Commit changes
+        run: |
+          git config user.name "signal-engine"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Weekly rescan: $(date -u +%F)"
+          git push

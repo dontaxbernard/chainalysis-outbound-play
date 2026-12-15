@@ -1,0 +1,5 @@
+[
+  { "domain": "invesco.com", "company": "Invesco", "kind": "inbound", "segment": "asset manager" },
+  { "domain": "examplepay.com", "company": "Example Payments (sample, not a real lead)", "kind": "inbound", "segment": "payments" },
+  { "domain": "sofi.com", "company": "SoFi Technologies", "kind": "reply", "crm_owner": "SoFi account owner" }
+]

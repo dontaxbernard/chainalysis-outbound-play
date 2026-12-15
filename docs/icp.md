@@ -4,7 +4,7 @@
 Answers come from the Chainalysis job description, the Dec 14 interview and public sources. Anything still unconfirmed is labelled **Open**, so it can be asked about rather than guessed.
 
 ## Company overview
-- **Product:** a blockchain data platform. For this play, the relevant products are KYT (transaction monitoring), Address Screening, Alterya (fraud and scams) and Hexagate (onchain security).
+- **Product:** a blockchain data platform. For this play, the relevant products are Sentinel (who holds and moves a stablecoin), KYT (transaction monitoring), VASP Risking (counterparty risk), Reactor (tracing), Hexagate (smart contract security) and Alterya (fraud and scams). Source: Chainalysis stablecoin risk management page.
 - **ACV range:** Open (not public; to ask Demand Gen or RevOps).
 - **Sales cycle:** Open.
 - **Key decision makers:** Chief Compliance Officer, BSA/AML Officer, Head of Digital Assets. These are the roles used in the play. The Director should confirm who actually signs.

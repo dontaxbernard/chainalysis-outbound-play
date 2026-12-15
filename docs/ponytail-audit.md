@@ -37,6 +37,8 @@
 5. **Leftover scaffold comment** (`next.config.ts:4`). `/* config options here */` says nothing. Delete it.
 6. **`AGENTS.md` line about the Ponytail repo itself.** It doesn't apply here. Delete it.
 
+**Update (rebuild):** #2 is now handled by `npm run rescan` plus the weekly Action. #3 is fixed: all five sequences exist. #4 is fixed: thresholds live in `lib/engine.ts`, and the config points to it.
+
 **Verdict:** healthy for a take-home. Fix 1 first.
 **Lean:** −2 lines possible, 0 dependencies. The app is 3 files plus 1 data loader, and it adds no dependencies beyond the Next scaffold.
 **Not checked:** the copied skill folders under `.claude/` (third-party, used as shipped), and rendering in a real browser.

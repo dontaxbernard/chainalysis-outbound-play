@@ -9,7 +9,13 @@ const CONFIDENCE_STYLE: Record<string, string> = {
   Assumption: "bg-red-100 text-red-900 ring-red-300",
 };
 
-export default function AccountsTable({ accounts }: { accounts: Account[] }) {
+export default function AccountsTable({
+  accounts,
+  contacts,
+}: {
+  accounts: Account[];
+  contacts: Record<string, string>[];
+}) {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
@@ -69,7 +75,21 @@ export default function AccountsTable({ accounts }: { accounts: Account[] }) {
                     <td colSpan={6} className="px-3 pb-5 pt-1">
                       <div className="grid gap-4 rounded-lg border border-blue-200 bg-white p-4 sm:grid-cols-2">
                         <Detail label="Why now" value={a.why_now} />
-                        <Detail label="Who" value={a.persona} />
+                        <div>
+                          <div className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Who (Clay, confirm role before send)</div>
+                          <ul className="text-sm text-zinc-800">
+                            {contacts
+                              .filter((c) => c.account_name === a.account_name)
+                              .map((c) => (
+                                <li key={c.linkedin_url}>
+                                  <a href={c.linkedin_url} target="_blank" rel="noreferrer" className="text-blue-800 underline">
+                                    {c.full_name}
+                                  </a>
+                                  , {c.title} ({c.sequence_role})
+                                </li>
+                              ))}
+                          </ul>
+                        </div>
                         <Detail label="What to lead with" value={a.chainalysis_fit} />
                         <Detail
                           label="Score (Fit + Timing + Access + Intent)"

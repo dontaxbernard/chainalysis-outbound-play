@@ -68,12 +68,14 @@ function parseCsv(text: string): string[][] {
   return rows;
 }
 
-export function loadAccounts(): Account[] {
-  const text = readFileSync(path.join(process.cwd(), "data", "accounts.csv"), "utf8");
+export function loadCsv(file: string): Record<string, string>[] {
+  const text = readFileSync(path.join(process.cwd(), "data", file), "utf8");
   const [header, ...body] = parseCsv(text);
   return body.map((cells) => {
     const obj: Record<string, string> = {};
     header.forEach((key, i) => (obj[key] = (cells[i] ?? "").trim()));
-    return obj as unknown as Account;
+    return obj;
   });
 }
+
+export const loadAccounts = () => loadCsv("accounts.csv") as unknown as Account[];

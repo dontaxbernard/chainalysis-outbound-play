@@ -28,8 +28,10 @@ Six US accounts. Each one has a different type of signal, and all six face the s
 | 1. Who we sell to | ICP Architect | `docs/icp.md`: 4 US segments, personas, 9 buying signals, disqualifiers. Unconfirmed items are marked *Open* |
 | 2. Who is moving now | Signal Scanner | `docs/signals/`: one report per account, plus the priority board |
 | 3. Who to work first | Qualification Scorer | `docs/pipeline/scored-leads.md`, and `data/accounts.csv` for the table and CRM |
-| 4. What to say | Outreach Sequence Builder | `docs/sequences/stablecoin-reserve-change.md` (full, 5 touches), plus `emails.md` (the Day 1 email for each account) |
-| 5. How it scales | Agent Architecture Planner | `docs/agents/signal-engine/`: architecture, plus a regional `config.yaml` |
+| 4. What to say | Outreach Sequence Builder | `docs/sequences/`: five full sequences, one per signal type (5 touches over 13 days each). `emails.md` has every account's Day 1 email |
+| 5. Who to contact | Clay | `data/contacts.csv`: named contacts from a Clay people search. Confirm each person's role before sending. `docs/clay/table-spec.md` holds the Clay tables, formulas and Claygent prompts |
+| 6. How to beat the competition | Competitive Battlecard Generator | `docs/battlecards/elliptic.md` |
+| 7. How it scales | Agent Architecture Planner | `docs/agents/signal-engine/`: architecture plus a regional `config.yaml` |
 
 The skills are installed in `.claude/skills/gtm-playbook/`. In Claude Code, run them by saying "scan [account] for buying signals", "score my leads" or "build an outreach sequence for [trigger]".
 
@@ -52,6 +54,23 @@ Evidence rules:
 - Verified means a regulator or company release. Likely means trade press. Assumption is never used for outreach.
 
 `npm test` checks every one of these rules against `data/accounts.csv`.
+
+## The engine (runs today)
+
+| Command | What it does |
+|---|---|
+| `npm run rescan` | Re-scores every row as of today: age, Timing, composite score, tier and rank. Moves signals older than 90 days to `data/parked.csv` |
+| `npm run route` | Simulated router. Takes leads from `data/sample-inbound.json` and returns owner, SLA, priority, motion and the seller brief |
+| `npm run report` | Builds the weekly report from `data/dispositions.csv`: SLA hit rate, seller acceptance, meetings by tier and signal, "bad rec" reasons and the stop rule. Writes to `docs/pipeline/weekly-report.md` |
+| `npm test` | Checks the evidence rules on the live data and runs unit tests for scoring, rescan, routing and reporting |
+
+The rules live in one file, `lib/engine.ts`, which the app, the scripts and the tests all share.
+
+**Automation:**
+- `.github/workflows/rescan.yml` re-scores every Monday and commits any changes.
+- A scheduled Claude task runs the Signal Scanner every Monday at 10:23am PT. It looks for new signals and new US accounts, then commits.
+
+`data/dispositions.csv` starts empty on purpose. The report fills in once sellers log real outcomes.
 
 ## Routing and SLA
 
@@ -101,9 +120,10 @@ A region moves on only after its stop rule passes. The stop rule: if fewer than 
 
 - No Clay credits were used, so signals were collected by hand from public sources. The engine design runs them through Clay.
 - Customer status, Access and Intent are unknown until someone checks the CRM and marketing data.
-- Personas are roles, not named contacts.
+- Contacts come from Clay's public people data, not a CRM. No email enrichment was run, so no Clay credits were spent.
+- The router and the report work on sample or empty data until they are connected to the CRM, Outreach or Gong.
+- Not deployed yet. Run `npx vercel --prod` from your machine.
 - Open in `docs/icp.md`: ACV, sales cycle, best current customer, and who actually signs.
-- Four of the five trigger sequences are still Day 1 only.
 
 ## Copy
 
@@ -113,9 +133,14 @@ All outbound copy is written in an AE's voice, since there is no SDR team. Every
 
 ```bash
 npm install
-npm test        # evidence rules on data/accounts.csv
-npm run dev     # http://localhost:3000
+npm test          # evidence rules + engine tests
+npm run rescan    # re-score as of today
+npm run route     # simulated inbound routing
+npm run report    # weekly report
+npm run dev       # http://localhost:3000
 ```
+
+The 5-minute walkthrough script is in `docs/loom-script.md`.
 
 ## Code standard
 

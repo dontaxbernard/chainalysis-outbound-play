@@ -1,4 +1,5 @@
 # Signal Engine: regional config. One engine, regions switched on in order.
+# Engine thresholds mirror lib/engine.ts (the single source the code and tests use).
 engine:
   window_days: 90
   tiers: {hot: 17, warm: 13, cold: 9}          # composite thresholds, Fit+Timing+Access+Intent (max 20)

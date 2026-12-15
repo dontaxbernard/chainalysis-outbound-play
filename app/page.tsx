@@ -1,8 +1,9 @@
-import { loadAccounts } from "@/lib/accounts";
+import { loadAccounts, loadCsv } from "@/lib/accounts";
 import AccountsTable from "./AccountsTable";
 
 export default function Page() {
   const accounts = loadAccounts();
+  const contacts = loadCsv("contacts.csv");
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
@@ -15,7 +16,7 @@ export default function Page() {
           the seller brief.
         </p>
       </header>
-      <AccountsTable accounts={accounts} />
+      <AccountsTable accounts={accounts} contacts={contacts} />
       <footer className="mt-8 text-xs text-zinc-500">
         Verified means a regulator or company release. Likely means trade press. Assumption means inferred, and it
         never sends. Check the CRM before any send: customers and open opportunities go to the account owner.

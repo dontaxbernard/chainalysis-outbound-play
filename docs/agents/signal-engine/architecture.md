@@ -1,6 +1,6 @@
 # Signal Engine: Architecture
 
-> Agent Architecture Planner. Design only. `run.sh` and `prompt.md` wait on the planner's discovery answers (data access, budget), which aren't confirmed yet.
+> Agent Architecture Planner. The deterministic layer runs today: `lib/engine.ts`, `scripts/` and the weekly GitHub Action. The judgment layer runs as the scheduled Claude Signal Scanner. The Clay tables are specified in `docs/clay/table-spec.md`.
 
 ## What it does
 It runs the playbook chain on a schedule, one region at a time: find signals, score accounts, route them to the owner with the right sequence, then learn from what happened. US is live. Other regions turn on in `config.yaml`. Code and scoring stay the same everywhere; only the config changes.
@@ -45,7 +45,7 @@ Form fill, demo request or event lead → CRM owner check → owner within 5 min
 ## Scaling by region
 A region turns on when it has three things: a regulator clock, signal sources and an owner map. A region moves to the next only after the stop rule passes. The stop rule: fewer than 2% of touches turning into meetings after 50 Tier 1 touches means pause and re-weight.
 
-## Open (planner Step 1, needs answers)
-- Data access: Clay plan and credits, CRM object model, intent data source.
-- Run frequency: daily proposed.
-- Budget per run and per month.
+## Open
+- CRM object model and intent data source (these feed Access and Intent).
+- Clay plan and credit budget for email enrichment.
+- Run frequency: weekly now. Move to daily once Clay is wired in.
