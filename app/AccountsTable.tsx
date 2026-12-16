@@ -96,6 +96,7 @@ export default function AccountsTable({
                           value={`${a.fit} + ${a.timing} + ${a.access} + ${a.intent} = ${a.composite}. Access and Intent are defaults until confirmed.`}
                         />
                         <Detail label="Customer status" value={a.customer_status} />
+                        <Detail label="Marketing touches" value={a.marketing_touches || "None yet. Campaign not started"} />
                         <Detail label="Sequence" value={a.sequence} />
                         <Detail label="If no one acts" value={a.if_no_one_acts} />
                         <div>

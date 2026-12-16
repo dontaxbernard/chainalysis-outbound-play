@@ -1,5 +1,37 @@
 [
-  { "domain": "invesco.com", "company": "Invesco", "kind": "inbound", "segment": "asset manager" },
-  { "domain": "examplepay.com", "company": "Example Payments (sample, not a real lead)", "kind": "inbound", "segment": "payments" },
-  { "domain": "sofi.com", "company": "SoFi Technologies", "kind": "reply", "crm_owner": "SoFi account owner" }
+  {
+    "domain": "invesco.com",
+    "company": "Invesco",
+    "kind": "touch",
+    "touch": "checklist_download",
+    "note": "SAMPLE: campaign touch moves a COLD account to WARM"
+  },
+  {
+    "domain": "sofi.com",
+    "company": "SoFi Technologies",
+    "kind": "inbound",
+    "touch": "demo_request",
+    "note": "SAMPLE: inbound demo request on a scored account alerts the sales leader"
+  },
+  {
+    "domain": "westernunion.com",
+    "company": "Western Union",
+    "kind": "touch",
+    "touch": "ad_click",
+    "note": "SAMPLE: an ad click alone keeps an 11-point account COLD"
+  },
+  {
+    "domain": "examplepay.com",
+    "company": "Example Payments",
+    "kind": "inbound",
+    "segment": "payments",
+    "note": "SAMPLE: unscored inbound lead, standard routing"
+  },
+  {
+    "domain": "sofi.com",
+    "company": "SoFi Technologies",
+    "kind": "reply",
+    "crm_owner": "SoFi account owner",
+    "note": "SAMPLE: reply goes to the CRM owner in 15 minutes"
+  }
 ]

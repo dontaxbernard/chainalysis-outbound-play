@@ -1,0 +1,7 @@
+account_name,contact,signal_type,from_tier,tier,queued_at,first_touch_at,channel,outcome,opp_value,reason
+Sample Issuer 1,Sample CCO,New chain launch,COLD,HOT,2027-01-06T09:00,2027-01-06T10:30,Phone,opp,120000,
+Sample Issuer 2,Sample BSA Officer,Federal charter,COLD,WARM,2027-01-06T09:00,2027-01-06T15:00,Email,meeting,,
+Sample Reserve Holder 1,Sample Head of AML,Stablecoin reserve change,COLD,WARM,2027-01-07T09:00,2027-01-07T11:00,Email,reply,,
+Sample Platform 1,Sample Head of Digital Assets,Platform go-live,COLD,HOT,2027-01-07T09:00,2027-01-07T16:00,Phone,meeting,,
+Sample Distributor 1,Sample CCO,New corridor go-live,COLD,WARM,2027-01-08T09:00,2027-01-08T12:00,LinkedIn,sent,,
+Sample Issuer 3,Sample CCO,New chain launch,COLD,COLD,2027-01-08T09:00,,,bad_rec,,Already a customer; CRM check missed

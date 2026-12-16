@@ -18,6 +18,7 @@ export type Account = {
   timing: string;
   access: string;
   intent: string;
+  marketing_touches: string;
   composite: string;
   playbook_tier: "HOT" | "WARM" | "COLD" | "PARK";
   why_now: string;

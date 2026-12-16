@@ -24,7 +24,9 @@ Qualification Scorer ── Fit + Timing (auto) | Access + Intent (CRM, intent d
         ▼
 Gate ── customer or open opp? → account owner (expansion), stop
         ▼
-Router ── HOT: owner now (24h SLA) | WARM: start sequence | COLD: Demand Gen air cover | PARK: re-scan
+Router ── HOT: sales leader alert + AE (4h) | WARM: AE starts sequence (24h) | COLD: growth marketing air cover | PARK: re-scan
+        ▲
+Campaign touches (ads, checklist, webinar, demo request) ── raise Intent ── docs/campaign/
         ▼
 CRM fields → Outreach today / Gong after migration (tier, score, signal, why_now, sequence)
         ▼

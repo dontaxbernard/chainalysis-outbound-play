@@ -19,6 +19,24 @@ Six US accounts. Each one has a different type of signal, and all six face the s
 
 **What the scoring shows.** Every account fits, and every account's timing is right. Each one still scores COLD, because Access and Intent stay at the default of 2 until there is evidence. Signals can show which accounts to work. They can't show whether anyone at the account is engaging or reachable. That comes from CRM relationships, website and event intent, and Gong, which is Demand Gen's side of the house. One point of Access or Intent moves any of these accounts to WARM.
 
+## Where Demand Gen comes in
+
+Accounts sit in a **monitoring pool owned by growth marketing** until they show intent. The **GENIUS Act readiness campaign** creates that intent: LinkedIn ABM ads, a checklist, a webinar on Jan 13, and nurture emails. Each touch has a fixed Intent value. One checklist download moves Invesco, SoFi, Agora or Bastion to WARM, and their sequence starts. A HOT account or an inbound demo request alerts the sales leader.
+
+| Tier | Owner | What happens | SLA |
+|---|---|---|---|
+| COLD | Growth marketing | ABM ads, nurture, webinar invites. No seller outreach | — |
+| WARM | AE | Start the sequence for that signal type (Day 1) | 24h |
+| HOT | Sales leader + AE | Sales leader alerted; AE makes first touch | 4h |
+| Inbound demo | CRM owner | Owner responds; sales leader alerted | 5 min |
+
+- Campaign: `docs/campaign/genius-readiness-brief.md`
+- Content plan, with every asset, its owner and due date: `docs/content/content-plan.md`
+- Messaging framework: `docs/content/messaging-framework.md`
+- Drafted assets: `docs/content/genius-readiness-checklist.md`, `docs/content/nurture-emails.md`
+
+This play assumes growth marketing runs LinkedIn ABM ads and nurture emails on the same account list. If marketing can't support that, COLD accounts stay cold and the play drops back to signal-only outbound.
+
 **Top 3 this week:** Invesco (freshest signal), SoFi (best fit), and Agora (its signal leaves the 90-day window on Dec 17).
 
 ## The chain, and where each piece lives
@@ -46,7 +64,7 @@ The playbook's four axes are each scored 1 to 5, for a composite out of 20.
 | Access | Default 2. Raised by CRM relationships and warm paths |
 | Intent | Default 2. Raised by inbound, webinar or site visits, Gong mentions |
 
-Tiers: HOT is 17–20 (owner acts within 24h). WARM is 13–16 (start the sequence). COLD is 9–12 (Demand Gen air cover plus a weekly re-scan). PARK is below 9 (re-scan in 90 days).
+Tiers: HOT is 17–20 (sales leader alerted, AE first touch within 4h). WARM is 13–16 (start the sequence within 24h). COLD is 9–12 (growth marketing air cover plus a weekly re-scan). PARK is below 9 (re-scan in 90 days).
 
 Evidence rules:
 - Every row links its own dated source.
@@ -60,8 +78,9 @@ Evidence rules:
 | Command | What it does |
 |---|---|
 | `npm run rescan` | Re-scores every row as of today: age, Timing, composite score, tier and rank. Moves signals older than 90 days to `data/parked.csv` |
-| `npm run route` | Simulated router. Takes leads from `data/sample-inbound.json` and returns owner, SLA, priority, motion and the seller brief |
-| `npm run report` | Builds the weekly report from `data/dispositions.csv`: SLA hit rate, seller acceptance, meetings by tier and signal, "bad rec" reasons and the stop rule. Writes to `docs/pipeline/weekly-report.md` |
+| `npm run route` | Simulated router over sample events in `data/sample-inbound.json`. A campaign touch re-scores the account and hands it from marketing to the AE. A demo request alerts the sales leader |
+| `npm run report` | Weekly report from `data/dispositions.csv`. Demand Gen funnel: COLD→WARM, meetings, opps, pipeline $, speed to lead. Also seller SLA, acceptance, "bad rec" reasons and the stop rule |
+| `npm run report:demo` | The same report on **labeled sample data** (fictional accounts), to show its structure |
 | `npm test` | Checks the evidence rules on the live data and runs unit tests for scoring, rescan, routing and reporting |
 
 The rules live in one file, `lib/engine.ts`, which the app, the scripts and the tests all share.
@@ -75,7 +94,7 @@ The rules live in one file, `lib/engine.ts`, which the app, the scripts and the 
 ## Routing and SLA
 
 **Outbound.** The clock starts when a scored row reaches the owner's queue (Clay → CRM → Outreach).
-- HOT: first touch within 24 hours. A miss alerts the AE's manager, and at 7 days the account is reassigned.
+- HOT: the sales leader is alerted and the AE's first touch is due within 4 hours. WARM: the sequence starts within 24 hours. If a WARM first touch is still missing after 7 days, the AE's manager is alerted and the account is reassigned.
 - Replies go to the owner within 15 minutes.
 
 **Inbound** (form fill, demo request, event lead):
@@ -85,7 +104,7 @@ The rules live in one file, `lib/engine.ts`, which the app, the scripts and the 
 
 **Before any send:** if the account is a customer or has an open opportunity, it goes to the account owner as expansion. The outbound play doesn't touch it.
 
-When Outreach moves to Gong, the CRM fields stay the same: tier, score, signal, `why_now`, sequence and SLA. Only the step mapping changes.
+Outreach and Gong don't sync sequences or email activity. The CRM stays the source of truth for every field the play writes, and the sequences get rebuilt as Gong Engage flows. See `docs/gong-mapping.md`.
 
 ## Regional first, then scale
 
@@ -136,11 +155,14 @@ npm install
 npm test          # evidence rules + engine tests
 npm run rescan    # re-score as of today
 npm run route     # simulated inbound routing
-npm run report    # weekly report
+npm run report    # weekly report (real data)
+npm run report:demo  # same report, labeled sample data
 npm run dev       # http://localhost:3000
 ```
 
-The 5-minute walkthrough script is in `docs/loom-script.md`.
+- Walkthrough with the Director: `docs/run-of-show.md`
+- Interview notes mapped to where the build answers them: `docs/interview-notes.md`
+- 5-minute Loom script: `docs/loom-script.md`
 
 ## Code standard
 

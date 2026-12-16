@@ -5,7 +5,7 @@ engine:
   tiers: {hot: 17, warm: 13, cold: 9}          # composite thresholds, Fit+Timing+Access+Intent (max 20)
   default_access: 2                            # until CRM confirms
   default_intent: 2                            # until intent data or Gong confirms
-  sla_hours: {hot: 24, inbound_minutes: 5, reply_minutes: 15}
+  sla_hours: {hot: 4, warm: 24, inbound_minutes: 5, reply_minutes: 15}
   stop_rule: {touches: 50, min_meeting_rate: 0.02}
 
 regions:

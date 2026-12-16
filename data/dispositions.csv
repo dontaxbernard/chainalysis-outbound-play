@@ -1,1 +1,1 @@
-account_name,contact,signal_type,tier,queued_at,first_touch_at,channel,outcome,reason
+account_name,contact,signal_type,from_tier,tier,queued_at,first_touch_at,channel,outcome,opp_value,reason
