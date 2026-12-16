@@ -81,6 +81,8 @@ Subject: <the signal, in their words>
 ```
 
 ## Practice run
+Start with `practice-prompt.md`, set a 60-minute timer, then grade yourself with `practice-rubric.md`.
+
 `data/practice/practice-dataset.csv` is a **fictional** 10-row file with the traps a real dataset has:
 - messy column names
 - a missing source
