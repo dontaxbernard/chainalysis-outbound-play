@@ -4,6 +4,18 @@ The goal: give sellers clear, evidence-based insights and a recommended action f
 
 This repo is a working build, not a list. It runs the GTM Engineer Playbook chain: **ICP → Signal Scanner → Qualification Scorer → Outreach Sequences**. A signal engine on top scales that chain region by region. The US is Phase 1.
 
+## Read this first (5 minutes)
+
+The decision surface is four things:
+1. **Who to work, and why now:** the table below (`data/accounts.csv`). Every row has a dated, sourced signal and a score.
+2. **What to say:** `emails.md`, one first-touch email per account.
+3. **How an AE gets it and acts on it:** `docs/ae-handoff.md`, covering routing, SLAs, seller context and escalation.
+4. **How it's measured:** `npm run report`, which tracks meetings, opportunities, pipeline $ and speed to lead.
+
+Everything else is supporting depth for the walkthrough: the campaign, content, the Clay spec, the engine and the Gong map.
+
+**Scope, honestly:** this repo is the full prep build, well past a 3-hour take-home. If the real take-home is timed (Clay's sample "Outbound Campaign Creation" prompt is 60 minutes, working from data they provide), the submission is the 60-minute cut in `docs/take-home/60-minute-playbook.md`, scored with `npm run score -- their.csv`.
+
 ## The answer first
 
 Six US accounts. Each one has a different type of signal, and all six face the same deadline: **the GENIUS Act takes effect Jan 18, 2027.** The OCC issued its final rule Oct 21, 2026, and the FDIC issued its final rule Dec 10, 2026.
@@ -78,6 +90,7 @@ Evidence rules:
 | Command | What it does |
 |---|---|
 | `npm run rescan` | Re-scores every row as of today: age, Timing, composite score, tier and rank. Moves signals older than 90 days to `data/parked.csv` |
+| `npm run score -- file.csv` | **Take-home mode.** Scores any dataset they hand you. It detects the columns, states the fallbacks, separates Verified/Likely/Assumption, excludes customers and off-region rows, and writes `out/scored.csv` plus `out/summary.md` |
 | `npm run route` | Simulated router over sample events in `data/sample-inbound.json`. A campaign touch re-scores the account and hands it from marketing to the AE. A demo request alerts the sales leader |
 | `npm run report` | Weekly report from `data/dispositions.csv`. Demand Gen funnel: COLD→WARM, meetings, opps, pipeline $, speed to lead. Also seller SLA, acceptance, "bad rec" reasons and the stop rule |
 | `npm run report:demo` | The same report on **labeled sample data** (fictional accounts), to show its structure |
@@ -155,6 +168,7 @@ npm install
 npm test          # evidence rules + engine tests
 npm run rescan    # re-score as of today
 npm run route     # simulated inbound routing
+npm run score -- data/practice/practice-dataset.csv --country "United States"   # take-home mode, fictional practice data
 npm run report    # weekly report (real data)
 npm run report:demo  # same report, labeled sample data
 npm run dev       # http://localhost:3000

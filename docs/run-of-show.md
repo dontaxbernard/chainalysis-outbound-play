@@ -26,4 +26,5 @@
 | "What about Gong?" | "Outreach and Gong don't sync sequences or email activity, so the CRM holds the play's fields and the sequences get rebuilt as Gong Engage flows. The migration steps are in the doc." |
 | "How do you avoid hitting customers?" | "Every send starts with a CRM check. Customers and open opportunities go to the owner as expansion. Likely customers are already excluded." |
 | "What if growth marketing can't support this?" | "Then COLD accounts stay cold, and it becomes signal-only outbound with lower volume. The README says so." |
+| "What if we give you our data and an hour?" | "I'd run the same rules on your file. `npm run score` detects the columns, states the fallbacks, holds back anything unsourced and gives me Tier 1 in minutes. Then I spend the hour on judgment: 3–5 accounts, 2–3 emails, the AE handoff and my assumptions." |
 | "What would you do in the first 30 days?" | "Connect this to the real CRM and intent data, run the campaign on the US list, and set baselines. Then adjust the weights from real meetings before turning on LatAm." |

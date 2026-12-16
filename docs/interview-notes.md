@@ -11,4 +11,13 @@
 | **Works with growth marketers** | Campaign brief (ABM ads, webinar Jan 13, nurture); `docs/content/content-plan.md` (every asset with owner and due date); router hands COLD accounts to growth marketing |
 | **Hot leads to sales leaders** | `lib/engine.ts` `route()`: a HOT score or inbound demo request triggers a sales leader alert; `npm run route` shows it |
 | **Inbound to the right person, fast** | Router: CRM owner first, then FI specialist or territory AE; 5-min inbound SLA, 15-min reply SLA; scored accounts skip the queue |
-| **Comprehensive take-home** | This repo. Run-of-show: `docs/run-of-show.md` |
+| **Hot leads to sales leaders / working with Sales** | `docs/ae-handoff.md`: what the AE gets, SLAs, escalation, weekly review with sales leaders, "bad rec" flags, capacity cap |
+| **Comprehensive take-home** | This repo is the full prep. For a timed version (Clay's sample campaign prompt is 60 minutes, on provided data), see `docs/take-home/60-minute-playbook.md` and `npm run score -- their.csv`. Run-of-show: `docs/run-of-show.md` |
+
+## From the JD (verified against the posting)
+| JD line | Where |
+|---|---|
+| Hands-on Clay; tables, enrichment, signal detection, contact discovery | `docs/clay/table-spec.md`, `data/contacts.csv` |
+| "Clear, evidence based insights and recommended actions" for sellers | Account brief in the app; `docs/ae-handoff.md` |
+| Tell verified evidence apart from assumptions | Confidence label on every row; `npm run score` holds Assumptions back; `npm test` enforces it |
+| Develop messaging for specific audiences | `docs/content/messaging-framework.md` |

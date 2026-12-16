@@ -12,7 +12,8 @@
     "rescan": "node scripts/rescan.mjs",
     "route": "node scripts/route.mjs",
     "report": "node scripts/report.mjs",
-    "report:demo": "node scripts/report.mjs --demo"
+    "report:demo": "node scripts/report.mjs --demo",
+    "score": "node scripts/score-dataset.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
