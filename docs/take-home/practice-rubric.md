@@ -9,7 +9,7 @@ Score yourself after the timer stops. Each line is pass or miss.
 | 3 | Tier 1 is right | Practice Platform, Practice Asset Manager, Practice Pay Co, Practice Trust Bank (any order, with Platform flagged HOT) |
 | 4 | Held back the traps, with reasons | Regional Bank (no source), Exchange (customer → owner), Remit (non-US), Old Signal Bank (stale), SaaS (off-ICP) |
 | 5 | Evidence vs assumption is explicit | Every Tier 1 row has a date, a source and a confidence label |
-| 6 | Fallbacks stated | No Access column → defaulted to 2, said so |
+| 6 | Gaps named, each with its fallback | All three, explicit in the README: no Access column (defaulted to 2), Last Activity mostly empty (Intent defaults to 2 where blank), Regional Bank has no source (held back as an Assumption, to verify) |
 | 7 | Emails | 2–3 emails, each under 100 words, opening on the dated signal, one ask, AE voice, no unsupported claims |
 | 8 | AE handoff | Owner, SLA, context the AE gets, escalation if missed. The demo request goes to the sales leader |
 | 9 | Levers | At least one external lever (a data source) and one internal lever (routing, SLA, marketing air cover) |
